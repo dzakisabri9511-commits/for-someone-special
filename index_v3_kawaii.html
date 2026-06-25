@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>For Someone Special 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(-45deg,#ffb6c1,#ffd6e7,#fff0f5,#ffe4ec);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow:hidden;
+padding:20px;
+}
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+.card{
+width:720px;
+max-width:95%;
+background:rgba(255,255,255,.92);
+backdrop-filter:blur(12px);
+border-radius:30px;
+padding:100px 30px 30px;
+position:relative;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+.cat{
+position:absolute;
+top:-65px;
+left:50%;
+transform:translateX(-50%);
+width:130px;height:130px;
+border-radius:50%;
+overflow:hidden;
+border:6px solid white;
+box-shadow:0 0 35px pink;
+}
+.cat img{width:100%;height:100%;object-fit:cover}
+h1{color:#ff4f81;margin-bottom:15px}
+p{color:#555}
+.btn{
+padding:13px 28px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:17px;
+margin:10px;
+transition:.3s;
+}
+.yes{background:#ff4f81;color:white}
+.yes:hover{transform:scale(1.08)}
+.no{background:#e6e6e6;position:absolute}
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:15px;
+border:2px solid #ffc0cb;
+}
+#letter,#form,#result{display:none}
+.typewriter{min-height:70px;font-size:20px}
+.resultbox{
+text-align:left;
+background:#fff0f7;
+padding:20px;
+border-radius:20px;
+line-height:2;
+}
+.heart,.sparkle{
+position:fixed;
+pointer-events:none;
+animation:float 7s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh);opacity:1}
+to{transform:translateY(-100px);opacity:0}
+}
+.confetti{
+position:fixed;
+top:-20px;
+font-size:24px;
+animation:fall 3s linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(720deg)}
+}
+.envelope{
+font-size:120px;
+cursor:pointer;
+animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+50%{transform:scale(1.05)}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<div class="cat">
+<img src="kucing.png" alt="cat">
+</div>
+
+<div id="start">
+<div class="envelope">💌</div>
+<h1>Open The Letter</h1>
+<p>This little surprise is just for you 🌸</p>
+</div>
+
+<div id="letter">
+<h1>💖 A Little Message 💖</h1>
+<div class="typewriter" id="typing"></div>
+
+<div style="position:relative;height:140px;margin-top:20px">
+<button class="btn yes" id="yesBtn">Yes 💕</button>
+<button class="btn no" id="noBtn">Not Yet 🌷</button>
+</div>
+</div>
+
+<div id="form">
+<h1>🌸 Tell Me About Yourself 🌸</h1>
+
+<input id="food" placeholder="Favorite Food 🍕">
+<input id="animal" placeholder="Favorite Animal 🐱">
+<input id="flower" placeholder="Favorite Flower 🌹">
+<input id="color" placeholder="Favorite Color 🎨">
+<input id="drink" placeholder="Favorite Drink 🥤">
+
+<button class="btn yes" id="continueBtn">Continue 💌</button>
+</div>
+
+<div id="result">
+<h1>✨ Someone Special's Favorites ✨</h1>
+
+<div class="resultbox" id="answers"></div>
+
+<br>
+
+<h3>📸 Please screenshot your screen.</h3>
+<br>
+<h3>💖 Send it to the person who made this.</h3>
+
+<br>
+<p>🌷 Thank you for making my day brighter.</p>
+
+</div>
+
+</div>
+
+<script>
+const start=document.getElementById("start");
+const letter=document.getElementById("letter");
+
+document.querySelector(".envelope").onclick=()=>{
+start.style.display="none";
+letter.style.display="block";
+typeWriter();
+};
+
+const text="Hi 🌸 I made this little website just for you. I hope it makes you smile today. Before we continue, can I ask you a few cute questions? 💖";
+let i=0;
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+const noBtn=document.getElementById("noBtn");
+const msgs=[
+"Are you sure? 🥺",
+"Think Again 💖",
+"Please? 🌸",
+"One More Chance ✨"
+];
+
+let m=0;
+noBtn.style.left="360px";
+noBtn.style.top="10px";
+
+noBtn.addEventListener("mouseover",()=>{
+m=(m+1)%msgs.length;
+noBtn.innerText=msgs[m];
+noBtn.style.left=Math.random()*450+"px";
+noBtn.style.top=Math.random()*90+"px";
+});
+
+yesBtn.onclick=()=>{
+letter.style.display="none";
+document.getElementById("form").style.display="block";
+
+for(let i=0;i<50;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.innerHTML=["🎉","💖","✨","🌸"][Math.floor(Math.random()*4)];
+c.style.left=Math.random()*100+"vw";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+};
+
+continueBtn.onclick=()=>{
+
+form.style.display="none";
+result.style.display="block";
+
+answers.innerHTML=`
+━━━━━━━━━━━━━━<br><br>
+💖 FAVORITES 💖<br><br>
+🍕 Food : ${food.value}<br><br>
+🐱 Animal : ${animal.value}<br><br>
+🌹 Flower : ${flower.value}<br><br>
+🎨 Color : ${color.value}<br><br>
+🥤 Drink : ${drink.value}<br><br>
+✨ You are amazing just the way you are ✨<br><br>
+━━━━━━━━━━━━━━
+`;
+};
+
+function floating(){
+let e=document.createElement("div");
+e.className=Math.random()>0.5?"heart":"sparkle";
+e.innerHTML=Math.random()>0.5?"💖":"✨";
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),7000);
+}
+setInterval(floating,350);
+</script>
+
+</body>
+</html>
